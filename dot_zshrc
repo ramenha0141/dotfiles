@@ -1,0 +1,29 @@
+autoload -Uz compinit && compinit
+
+eval "$(sheldon source)"
+eval "$(starship init zsh)"
+eval "$(mise activate zsh)"
+
+HISTFILE=~/.zsh_history
+HISTSIZE=100000
+SAVEHIST=100000
+setopt share_history hist_ignore_dups hist_ignore_space
+
+[[ -n ${terminfo[kdch1]} ]] && bindkey "${terminfo[kdch1]}" delete-char
+[[ -n ${terminfo[khome]} ]] && bindkey "${terminfo[khome]}" beginning-of-line
+[[ -n ${terminfo[kend]}  ]] && bindkey "${terminfo[kend]}"  end-of-line
+
+if [[ -t 1 ]]; then
+  alias ls="eza"
+  alias cat="bat"
+  alias lg="lazygit"
+  alias n='nvim .'
+  alias proot='cd "$(git rev-parse --show-toplevel)"'
+
+  # auto_ls
+  function chpwd(){
+    if [[ $PWD != $HOME ]]; then
+      eza
+    fi
+  }
+fi
