@@ -1,0 +1,13 @@
+typeset -U path
+
+{{ if eq .chezmoi.os "darwin" -}}
+# ログインシェルで /etc/zprofile の path_helper が PATH を並べ替え、Homebrew が /usr/bin より後ろになるのを防ぐ
+setopt no_global_rcs
+eval "$(/usr/libexec/path_helper -s)"
+eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+# /etc/zshrc を読まなくなるので、NFD のファイル名（濁点）を正しく表示する設定だけ引き継ぐ
+setopt combining_chars
+
+{{ end -}}
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
+export EDITOR=nvim

@@ -1,4 +1,0 @@
-typeset -U path
-
-export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
-export EDITOR=nvim

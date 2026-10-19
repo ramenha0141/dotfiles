@@ -1,0 +1,42 @@
+# theme
+theme = tokyonight
+
+# window
+# window-padding-x = 12
+# window-padding-y = 12
+window-padding-balance = true
+window-subtitle = working-directory
+window-vsync = false
+background-opacity = 0.75
+window-width = 128
+window-height = 38
+
+# font
+font-size = 16
+font-family = Cica
+adjust-cell-width = -1
+adjust-cell-height = 2
+
+# macOS
+macos-titlebar-style = hidden
+macos-window-shadow = false
+
+# shell
+shell-integration-features = no-cursor
+
+# cursor
+cursor-style = block
+cursor-style-blink = false
+cursor-invert-fg-bg = true
+cursor-opacity = 0.8
+
+# quick terminal
+keybind = global:cmd+slash=toggle_quick_terminal
+quick-terminal-position = center
+quick-terminal-screen = main
+quick-terminal-animation-duration = 0
+quick-terminal-autohide = true
+
+# other
+mouse-hide-while-typing = true
+window-inherit-working-directory = false
