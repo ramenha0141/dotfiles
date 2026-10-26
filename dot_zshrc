@@ -21,7 +21,8 @@ if [[ -t 1 ]]; then
   alias cat="bat"
   alias lg="lazygit"
   alias n='nvim .'
-  alias proot='cd "$(git rev-parse --show-toplevel)"'
+  alias proot='cd "$(git worktree list --porcelain | sed -n "1s/^worktree //p")"'
+  alias wroot='cd "$(git rev-parse --show-toplevel)"'
 
   # auto_ls
   function chpwd(){
