@@ -23,9 +23,9 @@ fg() { printf '\033[38;2;%d;%d;%dm' "0x${1:1:2}" "0x${1:3:2}" "0x${1:5:2}"; }
 bg() { printf '\033[48;2;%d;%d;%dm' "0x${1:1:2}" "0x${1:3:2}" "0x${1:5:2}"; }
 BOLD=$'\033[1m'
 RESET=$'\033[0m'
-SEP=$'\uE0B0'
-BRANCH=$'\uF418'
-GITHUB=$'\U000F02A4'
+SEP=$'\xEE\x82\xB0'
+BRANCH=$'\xEF\x90\x98'
+GITHUB=$'\xF3\xB0\x8A\xA4'
 
 DIR_FG='#2E3440' DIR_BG='#88C0D0'
 GIT_FG='#769ff0' GIT_BG='#1d2230'
