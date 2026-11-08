@@ -1,4 +1,12 @@
 {
+{{- /* ~/.config/cliproxy/{base-url,access-key} があるマシンだけ CLIProxyAPI hub に向ける。値は repo に入れない */ -}}
+{{- $cliproxy := joinPath .chezmoi.homeDir ".config/cliproxy" }}
+{{- if and (stat (joinPath $cliproxy "base-url")) (stat (joinPath $cliproxy "access-key")) }}
+  "env": {
+    "ANTHROPIC_BASE_URL": {{ include (joinPath $cliproxy "base-url") | trim | toJson }},
+    "ANTHROPIC_AUTH_TOKEN": {{ include (joinPath $cliproxy "access-key") | trim | toJson }}
+  },
+{{- end }}
   "permissions": {
     "defaultMode": "auto"
   },
@@ -33,7 +41,6 @@
       "effortLevel": "high"
     }
   },
-  "advisorModel": "opus",
   "promptSuggestionEnabled": false,
   "awaySummaryEnabled": false,
   "tui": "fullscreen",
