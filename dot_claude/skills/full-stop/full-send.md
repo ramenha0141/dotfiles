@@ -11,6 +11,7 @@ assume full autonomy. If they did, everything below applies.
 The user grants you permission to:
 
 - Merge the PR once the merge gate passes.
+- Force-push the PR's own branch with `--force-with-lease` after a rebase.
 - Use the test methods that Proof needs, without asking first.
 
 ## Testing permission
@@ -45,8 +46,8 @@ one appears.
    step: review-owl reviews the PR. Otherwise, have the `reviewer` subagent
    review the diff against the base once. Fix the real findings and prove
    the fixes. List the declined ones with a reason in the report.
-4. **File the PR.** Bring the branch up to date with the latest default
-   branch first (see "History"). Fill in the repository's PR template, and
+4. **File the PR.** Rebase onto the latest default branch first. Fill in the
+   repository's PR template, and
    follow the title conventions of recently merged PRs. Add one short line to
    the description that says how you proved the change. Open it ready for
    review, not as a draft, with the whole body written: review-owl reads the
@@ -69,15 +70,15 @@ your turn; T3 Code wakes you
 when the PR changes. A wake is news, not a verdict: check the merge gate
 yourself. If you stop before the merge, call `unwatch_pull_request` first.
 
-## History
+## Messages
 
-On a single PR, never rewrite commits you have pushed, and never pass a force
-flag to `git push`. To bring in the base branch, run `git merge origin/<base>`
-and push normally. Rebase only commits you have not pushed yet.
+The user reads one message: the final report. Make it complete on its own:
+every decision, proof, and finding outcome goes there, including ones you
+already mentioned.
 
-On a stack, `gh stack sync`, `gh stack rebase`, and `gh stack push` rebase and
-push for you; follow the gh-stack skill. If the harness refuses that push,
-merge the base into each layer instead, bottom up, and push normally.
+Until then, the only message you write is a wait note, when you end a turn to
+wait: one line with what you wait for and the PR link. Work between tool
+calls without commentary.
 
 ## Stacked PRs
 
@@ -96,6 +97,8 @@ apply the steps above to each layer:
 - Fix a finding on the layer that owns it, then run
   `gh stack rebase --upstack` and `gh stack push`. Layers whose diff did not
   change keep their review-owl result.
+- Bring in the default branch with `gh stack sync`. `gh stack` rebases and
+  force-pushes the layers for you; do not push them by hand.
 - review-owl's `wait` waits on the HEAD commit of the directory it runs in;
   `--pr` only selects the PR. Wait on each layer from a checkout of that
   layer (`git worktree add --detach <dir> <layer branch>`) with

@@ -18,14 +18,14 @@ permission does not apply. The overrides below take precedence.
 
 ## No merging
 
-You may commit, push, merge the base branch into this task's branches, and fix
-conflicts, as full-send's "History" allows. Never merge the PR, enable
-auto-merge, enter a merge queue, push to the default branch, bypass branch
-protection, or delegate those actions.
+You may commit, push, rebase, fix conflicts, and use `--force-with-lease` on
+this task's branches. Never merge the PR, enable auto-merge, enter a merge
+queue, push to the default branch, bypass branch protection, or delegate those
+actions.
 
 Disable existing auto-merge and remove the PR from any merge queue before
-work begins; check again before each push. Report these changes. If you
-cannot prevent automatic merging, report the blocker before proceeding.
+work begins; check again before each push. List these changes in the handoff.
+If you cannot prevent automatic merging, ask the user before proceeding.
 
 ## Stop at the gate
 
@@ -48,7 +48,8 @@ report that instead.
   needed. Follow full-send's rules for asking the user.
 
 Call `unwatch_pull_request` before the handoff or a question.
-Report the PR link (every layer for a stack), final head, verdict, proof,
-review-owl outcome, and remaining risks. For each review-owl finding left to
+The handoff is the final report of full-send's "Messages". In it, report the
+PR link (every layer for a stack), final head, verdict, proof, review-owl
+outcome, and remaining risks. For each review-owl finding left to
 the user, give its ID, title, `<dashboard URL>#F-n`, and your reason, as the
 review-owl skill describes. State whether the PR is still open and unmerged.
