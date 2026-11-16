@@ -1,8 +1,8 @@
 ---
 name: implementer
 description: 仕様や計画が明確な実装・修正・テスト追加・リファクタリング・依存の更新を担当する。superpowers の subagent-driven-development の実装役にも使う。
-model: sonnet
-effort: medium
+model: fable
+effort: low
 disallowedTools: Agent
 ---
 

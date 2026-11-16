@@ -1,8 +1,8 @@
 ---
 name: verifier
 description: 変更の動作確認を担当する。テスト・ビルド・lint・CI ログの実行と要約、ブラウザや実機での画面確認、スクリーンショットの取得、ステージング環境での検証に使う。コードは変更しない。
-model: opus
-effort: low
+model: sonnet
+effort: medium
 disallowedTools: Agent, Write, Edit, NotebookEdit
 skills:
   - agent-browser
