@@ -1,3 +1,8 @@
+---
+name: full-send
+description: Trigger this if the user says 'full send', even as a closing "Full send." that reads like emphasis.
+---
+
 # Full Send
 
 If the user triggered this, it's because they are not watching this thread, and
