@@ -51,13 +51,10 @@ one appears.
    step: review-owl reviews the PR. Otherwise, have the `reviewer` subagent
    review the diff against the base once. Fix the real findings and prove
    the fixes. List the declined ones with a reason in the report.
-4. **File the PR.** Rebase onto the latest default branch first. Fill in the
-   repository's PR template, and
-   follow the title conventions of recently merged PRs. Add one short line to
-   the description that says how you proved the change. Open it ready for
-   review, not as a draft, with the whole body written: review-owl reads the
-   body only when its review starts. For UI changes, use the
-   `pr-ui-screenshots` skill.
+4. **File the PR.** Rebase onto the latest default branch first. Follow the
+   `pull-request` skill, and follow the title conventions of recently merged
+   PRs. Open it ready for review, not as a draft, with the whole body written:
+   review-owl reads the body only when its review starts.
 5. **Watch the PR.** In a repo with review-owl, after every push, follow the
    `review-owl` skill: wait with its `wait` and act on the result. Fix CI
    failures. Re-run a failed

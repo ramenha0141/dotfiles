@@ -32,7 +32,7 @@ REF_RE = re.compile(r"\]\(\./([^)\s]+)\)")
 NAME_RE = re.compile(r"(?P<slug>[a-z0-9-]+)-(?P<side>before|after)\.(?:png|jpg)")
 PR_URL_RE = re.compile(r"https://\S+/pull/\d+")
 MAX_BYTES = 10 * 1024 * 1024
-MAX_PAIRS = 5
+MAX_PAIRS = 3
 EMPTY_MARKERS = f"{pr_body_section.START_PREFIX} -->\n{pr_body_section.END}"
 
 
