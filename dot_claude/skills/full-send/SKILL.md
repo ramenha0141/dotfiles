@@ -48,8 +48,8 @@ one appears.
    the change splits into dependent parts, make a stack (see "Stacked PRs").
 2. **Prove it.** Get proof for every change you made. See "Proof".
 3. **Get feedback.** If the repo has `.github/review-owl.json`, skip this
-   step: review-owl reviews the PR. Otherwise, have the `reviewer` subagent
-   review the diff against the base once. Fix the real findings and prove
+   step: review-owl reviews the PR. Otherwise, have a fresh read-only
+   subagent review the diff against the base once. Fix the real findings and prove
    the fixes. List the declined ones with a reason in the report.
 4. **File the PR.** Rebase onto the latest default branch first. Follow the
    `pull-request` skill, and follow the title conventions of recently merged
