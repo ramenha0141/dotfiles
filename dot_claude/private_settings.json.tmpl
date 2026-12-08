@@ -43,6 +43,18 @@
           }
         ]
       }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{ .chezmoi.homeDir }}/.local/share/mise/installs/node/lts/bin/node ~/.claude/hooks/eng-coach/hook.mts",
+            "timeout": 60,
+            "statusMessage": "eng-coach..."
+          }
+        ]
+      }
     ]
   },
   "worktree": {
