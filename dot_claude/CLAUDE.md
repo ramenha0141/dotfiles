@@ -9,6 +9,8 @@
 
 ## Japanese writing
 
+- When you write Japanese prose that other people will read, revise it with the `yomiyasu` skill before you save or post it: docs and other Markdown files, and issue and review comments. PR bodies are covered by the `pull-request` skill.
+- This doesn't apply to chat replies to me, commit messages, code comments, or identifiers.
 - In Japanese text, write a loanword as katakana when Japanese engineers normally say it that way. Don't swap it for a rarer native term.
   - デプロイ, not 配備
   - バージョン, not 版
