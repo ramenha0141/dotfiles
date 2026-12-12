@@ -1,0 +1,1 @@
+Before you write a reply that leaves something for the user to do, decide, approve, or confirm, load the `treat-human-as-a-subagent` skill and follow it. A denied command, a missing credential or tool, a choice among options, and a question all count.
