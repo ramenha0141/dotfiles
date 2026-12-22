@@ -5,8 +5,8 @@ description: Trigger this if the user says 'full stop', even as a closing "Full 
 
 # Full Stop
 
-Do the same work as `full-send`, but stop with the PR ready for the user to merge.
-Never merge it.
+Do the same work as `full-send`, but stop with the PR, or every layer of the
+stack, ready for the user to merge. Never merge it.
 
 Read [full-send](../full-send/SKILL.md) and follow its workflow, proof rules,
 review, and watching steps. An explicit "full stop" request authorizes that
@@ -19,9 +19,9 @@ permission does not apply. The overrides below take precedence.
 ## No merging
 
 You may commit, push, rebase, fix conflicts, and use `--force-with-lease` on
-this task's branches. Never merge the PR, enable auto-merge, enter a merge
-queue, push to the default branch, bypass branch protection, or delegate those
-actions.
+this task's branches. Never merge the PR or any layer of a stack, run
+`gh stack merge`, enable auto-merge, enter a merge queue, push to the default
+branch, bypass branch protection, or delegate those actions.
 
 Disable existing auto-merge and remove the PR from any merge queue before
 work begins; check again before each push. List these changes in the handoff.

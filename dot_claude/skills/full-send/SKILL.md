@@ -15,7 +15,8 @@ assume full autonomy. If they did, everything below applies.
 
 The user grants you permission to:
 
-- Merge the PR once the merge gate passes.
+- Merge the PR, or the whole stack when the work is a stack, once the merge
+  gate passes.
 - Force-push the PR's own branch with `--force-with-lease` after a rebase.
 - Use the test methods that Proof needs, without asking first.
 
@@ -78,9 +79,8 @@ The user reads one message: the final report. Make it complete on its own:
 every decision, proof, and finding outcome goes there, including ones you
 already mentioned.
 
-Until then, the only message you write is a wait note, when you end a turn to
-wait: one line with what you wait for and the PR link. Work between tool
-calls without commentary.
+When you end a turn to wait, write a wait note: one line with what you wait
+for and the PR link.
 
 ## Stacked PRs
 
@@ -107,7 +107,11 @@ apply the steps above to each layer:
   `--pr <number>`.
 - For an upper layer, "up to date" in the merge gate means
   `gh stack view --json` shows `needsRebase: false` for it.
-- Watch every layer's PR. The user merges the layers bottom up.
+- Watch every layer's PR. When every layer passes the merge gate, merge the
+  whole stack at once: from a checkout of the stack, run `gh stack merge --yes`
+  with the flag for the repo's merge method (`--squash`, `--merge`, or
+  `--rebase`). Do not merge layers one by one; `gh pr merge` cannot merge a
+  stack.
 
 ## Proof
 
