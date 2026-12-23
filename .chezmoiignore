@@ -3,3 +3,7 @@
 .config/borders
 .config/ghostty
 {{ end }}
+{{ if ne .chezmoi.os "linux" }}
+.config/systemd
+.config/user-tmpfiles.d
+{{ end }}

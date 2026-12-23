@@ -5,7 +5,7 @@
 
   --base         PR がまだない場合の base ブランチ。省略すると既定のブランチ。
   --remote       base を fetch するリモート。省略すると origin。
-  --work-parent  作業ディレクトリを作る親。省略すると OS の一時ディレクトリ。
+  --work-parent  作業ディレクトリを作る親。省略すると /work/.tmp。/work に書き込めなければ OS の一時ディレクトリ。
 
 終了コード:
   0  撮影に進める。WORK と差分の一覧を出力し、WORK/vars.sh と WORK/vars.json を書く。
@@ -14,6 +14,7 @@
 
 import argparse
 import json
+import os
 import pathlib
 import shlex
 import shutil
@@ -26,6 +27,7 @@ sys.path.insert(0, str(HERE))
 import pr_body_section  # noqa: E402
 
 WRITE_PERMISSIONS = {"WRITE", "MAINTAIN", "ADMIN"}
+WORK_ROOT = pathlib.Path("/work")
 
 
 class Skip(Exception):
@@ -41,6 +43,15 @@ def out(cmd, cwd=None):
     if p.returncode != 0:
         raise Skip(f"`{' '.join(cmd)}` に失敗した: {p.stderr.strip()}")
     return p.stdout.strip()
+
+
+def default_work_parent():
+    """pnpm のストアと同じファイルシステムに置き、install でハードリンクを使えるようにする。"""
+    if not os.access(WORK_ROOT, os.W_OK | os.X_OK):
+        return None
+    parent = WORK_ROOT / ".tmp"
+    parent.mkdir(mode=0o700, exist_ok=True)
+    return parent
 
 
 def preflight(args) -> dict:
@@ -91,7 +102,7 @@ def preflight(args) -> dict:
     if not judged:
         raise Skip("判定に使う差分が空" + ("（前回の撮影から変わっていない）" if prev_sha else ""))
 
-    work = pathlib.Path(tempfile.mkdtemp(prefix="pr-ui-screenshots.", dir=args.work_parent))
+    work = pathlib.Path(tempfile.mkdtemp(prefix="pr-ui-screenshots.", dir=args.work_parent or default_work_parent()))
     (work / "shots").mkdir()
     v = {
         "WORK": str(work),
