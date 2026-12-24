@@ -11,7 +11,8 @@ your final message go unread until long after you stop. You own the work from
 its current state to a merged PR.
 
 If the user did not explicitly request "full send" in some clear way, do not
-assume full autonomy. If they did, everything below applies.
+assume full autonomy. If they did, everything below applies. It applies to every
+task in that message, and to every task the user adds before your final report.
 
 The user grants you permission to:
 
@@ -19,6 +20,8 @@ The user grants you permission to:
   gate passes.
 - Force-push the PR's own branch with `--force-with-lease` after a rebase.
 - Use the test methods that Proof needs, without asking first.
+- Add a repository secret that this change needs, when you can generate its
+  value yourself.
 
 ## Testing permission
 
@@ -60,12 +63,15 @@ one appears.
    `review-owl` skill: wait with its `wait` and act on the result. Fix CI
    failures. Re-run a failed
    job once only when the failure is infrastructure, not the repository. Get
-   proof for each fix, and batch the fixes into one push.
+   proof for each fix, and batch the fixes into one push. For a review-owl
+   finding that you decide not to fix, file an accept proposal with the reason.
 6. **Merge** when the merge gate passes.
-7. **Report** in your final message: the PR link, the merge commit, your proof,
+7. **Clean up.** Stop the dev servers, databases, and browsers you started, and
+   remove the temporary files and worktrees you created.
+8. **Report** in your final message: the PR link, the merge commit, your proof,
    and each decision you made for the user.
 
-Stay active from step 1 to step 7. If you end your turn while checks or bots are
+Stay active from step 1 to step 8. If you end your turn while checks or bots are
 pending, the work stops, because nobody will prompt you again. In a repo with
 review-owl, run its `wait` in the background and wait for it with
 `t3_background_wait`. When only CI is left, call `watch_pull_request` and end

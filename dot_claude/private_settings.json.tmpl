@@ -43,18 +43,6 @@
           }
         ]
       }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "{{ .chezmoi.homeDir }}/.local/share/mise/installs/node/lts/bin/node ~/.claude/hooks/eng-coach/hook.mts",
-            "timeout": 60,
-            "statusMessage": "eng-coach..."
-          }
-        ]
-      }
     ]
   },
   "worktree": {
@@ -75,10 +63,11 @@
       }
     }
   },
+  "cleanupPeriodDays": 180,
   "outputStyle": "Concise",
   "language": "Japanese",
   "modelSettings": {
-    "claude-opus-5-5": {
+    "claude-opus-5-6": {
       "effortLevel": "high"
     }
   },

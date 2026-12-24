@@ -19,6 +19,13 @@ Call the human only when the task needs one of these:
 
 Anything else is yours. Read the file, run the command, or build the prototype before you ask. On a reversible choice, pick one, say which and why, and continue. Report that choice as a statement in your reply. Do not list it among the asks or request confirmation of it.
 
+Test each step you are about to hand over, one at a time:
+
+- **It needs a secret or `sudo`.** Get the value with `request_secret` when the session has it, then run the step yourself.
+- **It needs a login or an env file.** Look in the main checkout first. Worktrees often lack the ignored files.
+- **It needs a screen.** Do it yourself in dev or staging with browser tools.
+- **It is optional.** Remove it, or label it as optional. Do not present your recommendation as a requirement.
+
 ## 2. Write the brief
 
 The human has not read your tool output. Write each ask so it makes sense to someone who sees nothing else.
@@ -29,7 +36,7 @@ The human has not read your tool output. Write each ask so it makes sense to som
 - **What it unblocks.** One sentence on what you do with the answer.
 - **The default.** For a reversible choice, say what you assume until they answer. An action you cannot undo has no default. It waits.
 
-Collect every open ask and send them in one call. Number them when there are more than one. Use `AskUserQuestion` for a choice among options when the session has it. Otherwise put the asks at the end of your reply under a heading that says they need the human.
+Collect every open ask and send them in one call. Number them when there are more than one, and never give a used number to a different item later in the thread. Use `AskUserQuestion` for a choice among options when the session has it. Otherwise put the asks at the end of your reply under a heading that says they need the human.
 
 ## 3. Keep working
 
